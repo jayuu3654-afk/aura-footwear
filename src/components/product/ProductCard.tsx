@@ -32,7 +32,7 @@ export function ProductCard({
   product: ProductCardData;
   dark?: boolean;
 }) {
-  const { addToCart } = useStore();
+  const { addToCart, currency } = useStore();
   const [variantIdx, setVariantIdx] = useState(0);
   const [adding, setAdding] = useState(false);
 
@@ -101,10 +101,10 @@ export function ProductCard({
               </h3>
             </Link>
             <div className="text-right tabular-nums">
-              <p className="text-base font-semibold">{formatINR(product.basePrice)}</p>
+              <p className="text-base font-semibold">{formatINR(product.basePrice, currency)}</p>
               {product.compareAtPrice && (
                 <p className={cn("text-xs line-through", dark ? "text-white/40" : "text-[#86868b]")}>
-                  {formatINR(product.compareAtPrice)}
+                  {formatINR(product.compareAtPrice, currency)}
                 </p>
               )}
             </div>

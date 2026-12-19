@@ -2,6 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import type { CartItemView } from "@/lib/cart-server";
+import type { CurrencyCode } from "@/lib/utils";
 
 export interface AuthUser {
   id: string;
@@ -44,6 +45,10 @@ interface StoreContextValue {
   removeFromCart: (itemId: string) => Promise<void>;
   toast: string | null;
   showToast: (msg: string) => void;
+  currency: CurrencyCode;
+  setCurrency: (c: CurrencyCode) => void;
+  theme: "light" | "dark";
+  toggleTheme: () => void;
 }
 
 const emptyCart: CartState = {
@@ -66,6 +71,16 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [user, setUser] = useState<AuthUser | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [currency, setCurrency] = useState<CurrencyCode>("INR");
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => {
+      const next = prev === "light" ? "dark" : "light";
+      document.documentElement.classList.toggle("aura-dark", next === "dark");
+      return next;
+    });
+  }, []);
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
@@ -177,6 +192,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         removeFromCart,
         toast,
         showToast,
+        currency,
+        setCurrency,
+        theme,
+        toggleTheme,
       }}
     >
       {children}

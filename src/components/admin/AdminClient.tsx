@@ -269,6 +269,33 @@ export function AdminClient() {
         ))}
       </div>
 
+      {/* Category Catalog Analytics */}
+      <div className="hairline-card mt-6 rounded-[24px] bg-white p-6">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6e6e73]">
+          Catalog Mix by Category
+        </p>
+        <div className="mt-4 space-y-3">
+          {["running", "lifestyle", "performance", "trail", "limited"].map((cat) => {
+            const count = data.products.filter((p) => p.category === cat).length;
+            const pct = data.products.length > 0 ? Math.round((count / data.products.length) * 100) : 0;
+            return (
+              <div key={cat} className="flex items-center gap-4 text-xs">
+                <span className="w-24 font-semibold capitalize text-[#1d1d1f]">{cat}</span>
+                <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-[#f5f5f7]">
+                  <div
+                    className="h-full rounded-full bg-[#1d1d1f] transition-all duration-500"
+                    style={{ width: `${pct}%` }}
+                  />
+                </div>
+                <span className="w-16 text-right font-medium text-[#6e6e73] tabular-nums">
+                  {count} ({pct}%)
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
       {/* Tabs */}
       <div className="mt-10 flex flex-wrap gap-2">
         {(

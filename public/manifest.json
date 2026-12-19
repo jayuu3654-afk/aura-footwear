@@ -1,0 +1,16 @@
+{
+  "name": "AURA Footwear — Engineered for Motion",
+  "short_name": "AURA",
+  "description": "Apple-style minimalist luxury footwear store crafted with carbon-tuned AeroCore cushioning.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#1d1d1f",
+  "icons": [
+    {
+      "src": "/media/hero-obsidian/poster.webp",
+      "sizes": "1280x720",
+      "type": "image/webp"
+    }
+  ]
+}

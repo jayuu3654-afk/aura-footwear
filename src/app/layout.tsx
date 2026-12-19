@@ -4,6 +4,7 @@ import "./globals.css";
 import { StoreProvider } from "@/components/providers/StoreProvider";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { GlassNavbar } from "@/components/layout/GlassNavbar";
+import { FlashDropBanner } from "@/components/layout/FlashDropBanner";
 import { CartDrawer } from "@/components/layout/CartDrawer";
 import { SearchModal } from "@/components/layout/SearchModal";
 import { Footer } from "@/components/layout/Footer";
@@ -76,6 +77,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: SITE_URL,
   },
+  manifest: "/manifest.json",
   verification: process.env.GOOGLE_SITE_VERIFICATION
     ? { google: process.env.GOOGLE_SITE_VERIFICATION }
     : undefined,
@@ -124,6 +126,7 @@ export default function RootLayout({
       <body className="font-sans antialiased">
         <StoreProvider>
           <SmoothScroll />
+          <FlashDropBanner />
           <GlassNavbar />
           <CartDrawer />
           <SearchModal />

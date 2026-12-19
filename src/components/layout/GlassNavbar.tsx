@@ -3,26 +3,28 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Search, ShoppingBag, User, Menu, X } from "lucide-react";
+import { Search, ShoppingBag, User, Menu, X, Sun, Moon } from "lucide-react";
 import { useStore } from "@/components/providers/StoreProvider";
-import { cn } from "@/lib/utils";
+import { cn, type CurrencyCode } from "@/lib/utils";
 
 const NAV_LINKS = [
   { href: "/shop", label: "Shop" },
-  { href: "/collections/flagship", label: "Flagship" },
-  { href: "/collections/pearl-atelier", label: "Pearl" },
+  { href: "/studio", label: "Studio" },
+  { href: "/compare", label: "Compare" },
+  { href: "/size-finder", label: "Size Finder" },
+  { href: "/journal", label: "Journal" },
   { href: "/story", label: "Craft" },
   { href: "/lookbook", label: "Lookbook" },
-  { href: "/support", label: "Support" },
 ];
 
 export function GlassNavbar() {
   const pathname = usePathname();
-  const { cart, user, setCartOpen, setSearchOpen } = useStore();
+  const { cart, user, setCartOpen, setSearchOpen, currency, setCurrency, theme, toggleTheme } =
+    useStore();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const isDarkHeroRoute = pathname === "/" && !scrolled;
+  const isDarkHeroRoute = (pathname === "/" && !scrolled) || theme === "dark";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -35,11 +37,17 @@ export function GlassNavbar() {
     setMobileOpen(false);
   }, [pathname]);
 
+  const cycleCurrency = () => {
+    const order: CurrencyCode[] = ["INR", "USD", "EUR"];
+    const next = order[(order.indexOf(currency) + 1) % order.length];
+    setCurrency(next);
+  };
+
   return (
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 h-14 transition-colors duration-300",
+          "fixed inset-x-0 top-8 z-50 h-14 transition-colors duration-300",
           isDarkHeroRoute ? "glass-nav-dark text-[#f5f5f7]" : "glass-nav-light text-[#1d1d1f]"
         )}
       >
@@ -51,7 +59,7 @@ export function GlassNavbar() {
             AURA
           </Link>
 
-          <nav className="hidden items-center gap-7 md:flex">
+          <nav className="hidden items-center gap-6 lg:flex">
             {NAV_LINKS.map((link) => {
               const active = pathname === link.href || pathname.startsWith(link.href + "/");
               return (
@@ -77,7 +85,27 @@ export function GlassNavbar() {
             )}
           </nav>
 
-          <div className="flex items-center gap-3 md:gap-4">
+          <div className="flex items-center gap-2.5 md:gap-3">
+            <button
+              onClick={cycleCurrency}
+              title="Switch currency"
+              className="rounded-full border border-current/15 px-2.5 py-1 text-[11px] font-semibold tracking-wider opacity-85 transition hover:opacity-100"
+            >
+              {currency}
+            </button>
+
+            <button
+              onClick={toggleTheme}
+              aria-label="Toggle dark/light mode"
+              className="rounded-full p-1.5 opacity-80 transition hover:opacity-100"
+            >
+              {theme === "dark" ? (
+                <Sun className="h-[17px] w-[17px]" strokeWidth={1.7} />
+              ) : (
+                <Moon className="h-[17px] w-[17px]" strokeWidth={1.7} />
+              )}
+            </button>
+
             <button
               onClick={() => setSearchOpen(true)}
               aria-label="Search (Cmd+K)"
@@ -110,7 +138,7 @@ export function GlassNavbar() {
             <button
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="Toggle Menu"
-              className="rounded-full p-1.5 opacity-80 transition hover:opacity-100 md:hidden"
+              className="rounded-full p-1.5 opacity-80 transition hover:opacity-100 lg:hidden"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -119,8 +147,8 @@ export function GlassNavbar() {
       </header>
 
       {mobileOpen && (
-        <div className="fixed inset-0 z-40 bg-[#fbfbfd] pt-20 px-6 md:hidden">
-          <nav className="flex flex-col gap-5 text-2xl font-semibold tracking-tight text-[#1d1d1f]">
+        <div className="fixed inset-0 z-40 bg-[#fbfbfd] pt-28 px-6 lg:hidden">
+          <nav className="flex flex-col gap-4 text-2xl font-semibold tracking-tight text-[#1d1d1f]">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}

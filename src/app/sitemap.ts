@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { db } from "@/lib/db";
+import { JOURNAL_ARTICLES } from "@/lib/journal";
 
 export const dynamic = "force-dynamic";
 
@@ -8,7 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.RAILWAY_PUBLIC_DOMAIN
       ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}`
-      : "http://localhost:3000");
+      : "https://aura-footwear-production.up.railway.app");
 
   const [products, collections] = await Promise.all([
     db.product.findMany({ select: { slug: true, updatedAt: true } }),
@@ -18,6 +19,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     "",
     "/shop",
+    "/studio",
+    "/compare",
+    "/size-finder",
+    "/journal",
     "/story",
     "/lookbook",
     "/search",
@@ -28,6 +33,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: new Date(),
     changeFrequency: "weekly",
     priority: path === "" ? 1 : 0.8,
+  }));
+
+  const journalRoutes: MetadataRoute.Sitemap = JOURNAL_ARTICLES.map((a) => ({
+    url: `${base}/journal/${a.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: 0.75,
   }));
 
   const collectionRoutes: MetadataRoute.Sitemap = collections.map((c) => ({
@@ -44,5 +56,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }));
 
-  return [...staticRoutes, ...collectionRoutes, ...productRoutes];
+  return [...staticRoutes, ...journalRoutes, ...collectionRoutes, ...productRoutes];
 }

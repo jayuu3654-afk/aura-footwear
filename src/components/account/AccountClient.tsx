@@ -184,6 +184,12 @@ export function AccountClient({
                       </p>
                     </div>
                     <div className="flex items-center gap-3">
+                      <Link
+                        href={`/account/invoice/${order.orderNumber}`}
+                        className="rounded-full border border-black/15 px-3 py-1 text-xs font-semibold hover:bg-[#f5f5f7]"
+                      >
+                        Invoice PDF
+                      </Link>
                       <span
                         className={cn(
                           "rounded-full px-3 py-1 text-xs font-semibold tracking-wide",
